@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Task Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="card auth-card elevated">
+    <p class="kicker">Task Manager</p>
+    <h1>Create your account</h1>
+    <h2>Track your tasks with clarity and speed.</h2>
+
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <form method="post" action="/signup" class="stack">
+      <label>
+        Email
+        <input type="email" name="email" required />
+      </label>
+
+      <label>
+        Username
+        <input type="text" name="username" required />
+      </label>
+
+      <label>
+        Password
+        <input type="password" name="password" required minlength="6" />
+      </label>
+
+      <button type="submit">Sign up</button>
+    </form>
+
+    <p class="switch-link">Already have an account? <a href="/login">Log in</a></p>
+  </main>
+</body>
+</html>

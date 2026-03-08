@@ -1,0 +1,183 @@
+{
+  "users": [
+    {
+      "id": "f7d21921-b071-4554-b805-e4b774ecca8a",
+      "username": "liyambiju2027@cs.ajce.in",
+      "passwordHash": "$2b$10$PTZkrf4LpyiR68zAEcEURewCjMxUprMmLbh2q5da9FGsrq3oJR3Ym",
+      "createdAt": "2026-03-08T04:09:45.510Z"
+    },
+    {
+      "id": "93410b84-ab71-4b0b-b6d9-1a05108b1f30",
+      "username": "liya",
+      "passwordHash": "$2b$10$2fns69YoI0tOP3LimUxmz.GlJdWvZeydKD4l5qCoMZ7HOSK4O0aBy",
+      "createdAt": "2026-03-08T04:18:52.621Z"
+    },
+    {
+      "id": "b198895d-019c-4bb8-9761-7ccf56ac51c1",
+      "username": "Ananya",
+      "passwordHash": "$2b$10$5jL.P3OjkA8uXygoqWXg0OvSpTLY1i2j.LLTOARlP50UAyK0/H/ze",
+      "createdAt": "2026-03-08T04:35:57.938Z"
+    },
+    {
+      "id": "7969958f-374b-4833-8921-415d7bb7f301",
+      "email": "edwin@gmail.com",
+      "username": "edwin",
+      "passwordHash": "$2b$10$qHPCfvDfqu0SRwHn1HFAsOs11YqZLWbLhsySrRGZ8K8oa8tNVyGhC",
+      "createdAt": "2026-03-08T05:06:29.706Z"
+    },
+    {
+      "id": "9351458c-b362-445e-aef0-833aef116a0b",
+      "email": "liya@gmail.com",
+      "username": "ammu",
+      "passwordHash": "$2b$10$do4QliL5KOWRZYMWPWtex.PjkciY0DDhPzBsDIbaiG2nR8z5X5Lqe",
+      "createdAt": "2026-03-08T05:23:32.384Z"
+    },
+    {
+      "id": "bce90535-71f5-4fb7-95ab-beb639fb3f87",
+      "email": "kochubotany@gmail.com",
+      "username": "kochu",
+      "passwordHash": "$2b$10$ChcLX7VGiEjI5vMhw7.KSOyYmGNzRYzySaRUIGKJfCk62R5t3N4k6",
+      "createdAt": "2026-03-08T05:29:06.241Z"
+    },
+    {
+      "id": "6683cf5c-01a5-4eb4-97d5-5b15c5e6b6fa",
+      "email": "edwinmbiju08@gmail.com",
+      "username": "appu",
+      "passwordHash": "$2b$10$JpL0ysDz6MeE7CtIDDTrbeQrwEW7dm5.RuTiVqolT6flkW7GrzwZ2",
+      "createdAt": "2026-03-08T05:30:32.779Z"
+    },
+    {
+      "id": "d6a6aecf-1c6b-457e-944d-6b237d1aa99f",
+      "email": "kripa@gmail.com",
+      "username": "kripa",
+      "passwordHash": "$2b$10$49gxj9B8Z8pmuQMk1TwMxOzJ1Z6ja/AR.izhbUUtO9Grjdlf0SwU6",
+      "createdAt": "2026-03-08T16:19:55.009Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "8ff05865-e953-4608-8e28-5bc05db4b65c",
+      "userId": "f7d21921-b071-4554-b805-e4b774ecca8a",
+      "text": "miniproject",
+      "completed": false,
+      "createdAt": "2026-03-08T04:10:02.899Z"
+    },
+    {
+      "id": "0b8da6dc-4c6b-4208-82cb-eb22f6a5151c",
+      "userId": "f7d21921-b071-4554-b805-e4b774ecca8a",
+      "text": "laundry",
+      "completed": true,
+      "createdAt": "2026-03-08T04:10:15.674Z"
+    },
+    {
+      "id": "a9334d74-5d75-4ea0-b8d2-a3ddc950c52a",
+      "userId": "93410b84-ab71-4b0b-b6d9-1a05108b1f30",
+      "text": "miniproject",
+      "completed": false,
+      "createdAt": "2026-03-08T04:19:02.184Z"
+    },
+    {
+      "id": "a74177fa-4ea4-40a3-ae60-c1cf8305b710",
+      "userId": "93410b84-ab71-4b0b-b6d9-1a05108b1f30",
+      "text": "organize books",
+      "completed": false,
+      "createdAt": "2026-03-08T04:19:16.879Z"
+    },
+    {
+      "id": "780a2579-221f-405f-99f5-e728f9f4f6dd",
+      "userId": "b198895d-019c-4bb8-9761-7ccf56ac51c1",
+      "text": "laundry",
+      "completed": false,
+      "createdAt": "2026-03-08T04:36:29.075Z"
+    },
+    {
+      "id": "b8b67d7e-d7f6-423c-af34-1027edac5f51",
+      "userId": "b198895d-019c-4bb8-9761-7ccf56ac51c1",
+      "text": "laundry",
+      "completed": true,
+      "createdAt": "2026-03-08T04:41:24.346Z"
+    },
+    {
+      "id": "3232f61b-ec95-436a-a7eb-f26354eaa68c",
+      "userId": "b198895d-019c-4bb8-9761-7ccf56ac51c1",
+      "text": "call appu",
+      "completed": false,
+      "createdAt": "2026-03-08T04:54:11.579Z"
+    },
+    {
+      "id": "7f064c73-7196-4335-b7a8-635f6cea5f88",
+      "userId": "7969958f-374b-4833-8921-415d7bb7f301",
+      "text": "call amma",
+      "dueDate": "2026-03-08",
+      "priority": "Medium",
+      "category": "Personal",
+      "completed": true,
+      "createdAt": "2026-03-08T05:06:38.028Z"
+    },
+    {
+      "id": "26528a3e-e85d-4cbe-8017-d4b314f8972f",
+      "userId": "7969958f-374b-4833-8921-415d7bb7f301",
+      "text": "clean room",
+      "dueDate": "2026-03-08",
+      "priority": "Medium",
+      "category": "Personal",
+      "completed": true,
+      "createdAt": "2026-03-08T05:06:52.433Z"
+    },
+    {
+      "id": "ab7cabec-cd73-40c8-a537-825fb6c4949e",
+      "userId": "7969958f-374b-4833-8921-415d7bb7f301",
+      "text": "complete assignment",
+      "dueDate": "2026-03-09",
+      "priority": "Medium",
+      "category": "Study",
+      "completed": false,
+      "createdAt": "2026-03-08T05:13:24.220Z",
+      "notes": "cgip assignment"
+    },
+    {
+      "id": "4bf3c1a5-f7f6-4fea-9b45-cd19b62fc4a1",
+      "userId": "7969958f-374b-4833-8921-415d7bb7f301",
+      "text": "go home",
+      "notes": "eat good food",
+      "dueDate": "2026-03-27",
+      "priority": "High",
+      "category": "Personal",
+      "completed": false,
+      "createdAt": "2026-03-08T05:22:54.229Z"
+    },
+    {
+      "id": "048302a0-e6bf-4ee6-9333-da13612f06ee",
+      "userId": "9351458c-b362-445e-aef0-833aef116a0b",
+      "text": "call ananya",
+      "notes": null,
+      "dueDate": "2026-03-10",
+      "priority": "Medium",
+      "category": "Personal",
+      "completed": false,
+      "createdAt": "2026-03-08T05:24:02.039Z"
+    },
+    {
+      "id": "070f122c-e3b6-4b50-8543-e04af8114998",
+      "userId": "9351458c-b362-445e-aef0-833aef116a0b",
+      "text": "write diary",
+      "notes": "write down the tasks to do",
+      "dueDate": "2026-03-08",
+      "priority": "High",
+      "category": "Study",
+      "completed": true,
+      "createdAt": "2026-03-08T05:27:10.871Z"
+    },
+    {
+      "id": "6c2ac7f8-b666-4a5a-a424-8d2061be4429",
+      "userId": "bce90535-71f5-4fb7-95ab-beb639fb3f87",
+      "text": "laundry",
+      "notes": null,
+      "dueDate": "2026-03-08",
+      "priority": "Medium",
+      "category": "Personal",
+      "completed": false,
+      "createdAt": "2026-03-08T05:29:30.848Z"
+    }
+  ]
+}

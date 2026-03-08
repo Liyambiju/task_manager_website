@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Task Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="card auth-card elevated">
+    <p class="kicker">Task Manager</p>
+    <h1>Welcome back</h1>
+    <h2>Log in and continue where you left off.</h2>
+
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <form method="post" action="/login" class="stack">
+      <label>
+        Email or username
+        <input type="text" name="credential" required />
+      </label>
+
+      <label>
+        Password
+        <input type="password" name="password" required />
+      </label>
+
+      <button type="submit">Log in</button>
+    </form>
+
+    <p class="switch-link">Need an account? <a href="/signup">Sign up</a></p>
+  </main>
+</body>
+</html>

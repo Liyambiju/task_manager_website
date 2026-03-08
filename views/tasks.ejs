@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Tasks | Task Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/tasks.js"></script>
+</head>
+<body>
+  <% const safeFormData = typeof formData !== 'undefined' ? formData : { text: '', notes: '', dueDate: '', priority: 'Medium', category: 'Personal' }; %>
+  <% const safePriorities = (typeof priorities !== 'undefined' && Array.isArray(priorities)) ? priorities : ['High', 'Medium', 'Low']; %>
+  <% const safeCategories = (typeof categories !== 'undefined' && Array.isArray(categories)) ? categories : ['Work', 'Personal', 'Study', 'Shopping']; %>
+  <% const safeTasks = Array.isArray(tasks) ? tasks : []; %>
+  <% const completedCount = safeTasks.filter((task) => task.completed).length; %>
+  <% const totalCount = safeTasks.length; %>
+  <% const computedPercent = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100); %>
+  <% const safeSearchQuery = typeof searchQuery !== 'undefined' ? searchQuery : ''; %>
+  <main class="card app-card elevated">
+    <header class="topbar">
+      <div>
+        <p class="kicker">Your Workspace</p>
+        <h1>Task Manager</h1>
+        <p class="muted">Signed in as <strong><%= currentUser.username %></strong> <% if (currentUser.email) { %>| <%= currentUser.email %><% } %></p>
+      </div>
+      <form method="post" action="/logout">
+        <button type="submit" class="ghost">Logout</button>
+      </form>
+    </header>
+
+    <form method="post" action="/tasks" class="task-form">
+      <input type="text" name="text" placeholder="Add a new task..." value="<%= safeFormData.text || '' %>" required />
+      <textarea name="notes" class="task-notes-input" rows="2" placeholder="Add notes/description (optional)"><%= safeFormData.notes || '' %></textarea>
+      <input type="date" name="dueDate" value="<%= safeFormData.dueDate || '' %>" />
+      <select name="priority" required>
+        <% safePriorities.forEach((item) => { %>
+          <option value="<%= item %>" <%= (safeFormData.priority || 'Medium') === item ? 'selected' : '' %>><%= item %></option>
+        <% }) %>
+      </select>
+      <select name="category" required>
+        <% safeCategories.forEach((item) => { %>
+          <option value="<%= item %>" <%= (safeFormData.category || 'Personal') === item ? 'selected' : '' %>><%= item %></option>
+        <% }) %>
+      </select>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <div class="progress-panel">
+      <div class="progress-text" id="progressText">Progress: <strong><%= completedCount %>/<%= totalCount %></strong> completed (<%= computedPercent %>%)</div>
+      <div class="progress-bar" aria-label="Task progress">
+        <span id="progressFill" style="width: <%= computedPercent %>%"></span>
+      </div>
+    </div>
+
+    <form method="get" action="/tasks" class="search-form" id="searchForm">
+      <input type="text" name="q" id="searchInput" value="<%= safeSearchQuery %>" placeholder="Search by task, category, or priority..." />
+      <button type="submit">Search</button>
+      <% if (safeSearchQuery) { %>
+        <a href="/tasks" class="back-link">Clear</a>
+      <% } %>
+    </form>
+
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <ul class="task-list">
+      <% if (safeTasks.length === 0) { %>
+        <li class="empty">No tasks yet. Add your first one.</li>
+      <% } %>
+
+      <% safeTasks.forEach((task) => { %>
+        <% const taskPriority = (task.priority || 'Medium').toLowerCase(); %>
+        <% const taskNotes = task.notes || task.description || ''; %>
+        <li class="task-row <%= task.completed ? 'done' : '' %> task-priority-<%= taskPriority %>" data-search="<%= `${task.text || ''} ${taskNotes} ${(task.category || '')} ${(task.priority || '')}`.toLowerCase() %>" data-completed="<%= task.completed ? 'true' : 'false' %>">
+          <div class="task-actions">
+            <form method="post" action="/tasks/<%= task.id %>/toggle">
+              <button type="submit" class="check"><%= task.completed ? 'Undo' : 'Done' %></button>
+            </form>
+            <a class="edit-link" href="/tasks/<%= task.id %>/edit">Edit</a>
+          </div>
+
+          <div class="task-content">
+            <span class="task-title"><%= task.text %></span>
+            <% if (taskNotes) { %>
+              <p class="task-notes"><%= taskNotes %></p>
+            <% } %>
+            <div class="meta-row">
+              <span class="pill category"><%= task.category || 'Personal' %></span>
+              <span class="pill priority priority-<%= taskPriority %>"><%= task.priority || 'Medium' %></span>
+              <span class="pill due"><%= task.dueDate ? `Due: ${task.dueDate}` : 'No due date' %></span>
+            </div>
+          </div>
+
+          <form method="post" action="/tasks/<%= task.id %>/delete">
+            <button type="submit" class="danger">Delete</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </main>
+</body>
+</html>

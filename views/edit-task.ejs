@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Task | Task Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="card auth-card elevated">
+    <p class="kicker">Task Editor</p>
+    <h1>Edit task</h1>
+    <h2>Update text, due date, priority, and category.</h2>
+
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <form method="post" action="/tasks/<%= task.id %>/edit" class="stack">
+      <label>
+        Task
+        <input type="text" name="text" value="<%= task.text %>" required />
+      </label>
+
+      <label>
+        Notes (description)
+        <textarea name="notes" rows="4" placeholder="Add notes/description (optional)"><%= task.notes || task.description || '' %></textarea>
+      </label>
+
+      <label>
+        Due date
+        <input type="date" name="dueDate" value="<%= task.dueDate || '' %>" />
+      </label>
+
+      <label>
+        Priority
+        <select name="priority" required>
+          <% priorities.forEach((item) => { %>
+            <option value="<%= item %>" <%= (task.priority || 'Medium') === item ? 'selected' : '' %>><%= item %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <label>
+        Category
+        <select name="category" required>
+          <% categories.forEach((item) => { %>
+            <option value="<%= item %>" <%= (task.category || 'Personal') === item ? 'selected' : '' %>><%= item %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <div class="edit-actions">
+        <button type="submit">Save Changes</button>
+        <a href="/tasks" class="back-link">Cancel</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
